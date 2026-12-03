@@ -139,17 +139,194 @@ olist-ecommerce-ai-business-intelligence/
 
 
 
-## Setup
+## Setup and Installation
 
-1. Clone this repository.
-2. Download the Olist dataset separately and place the CSV files in the expected local data folder.
-3. Create a PostgreSQL database and configure the analytics schema.
-4. Install Python dependencies.
-5. Configure environment variables using `genai_assistant/.env.example`.
-6. Run the ETL scripts and load the analytics data.
-7. Launch the GenAI assistant.
+Follow these steps to set up the project locally.
 
-Detailed setup instructions will be added as the project documentation is finalized.
+### Prerequisites
+
+Install the following tools before starting:
+
+- Python 3.10 or later
+- PostgreSQL
+- pgAdmin 4 or another PostgreSQL client
+- Git
+- Power BI Desktop (for viewing the dashboard)
+- Google Gemini API key (for AI-generated business insights)
+
+### 1. Clone the Repository
+
+Open a terminal and run:
+
+```bash
+git clone https://github.com/sharan-vm2005/olist-ecommerce-ai-business-intelligence.git
+cd olist-ecommerce-ai-business-intelligence
+```
+
+### 2. Download the Olist Dataset
+
+Download the Brazilian Olist E-Commerce dataset from Kaggle:
+
+[Download Olist Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+
+Extract the CSV files locally.
+
+The raw dataset is not included in this GitHub repository because of its size.
+
+Place the downloaded CSV files in the local data directory expected by the ETL scripts.
+
+### 3. Set Up PostgreSQL
+
+Install PostgreSQL and start the database server.
+
+Create a database for the project:
+
+```sql
+CREATE DATABASE olist_analytics;
+```
+
+Connect to the newly created database using pgAdmin or your PostgreSQL client.
+
+Execute the analytics schema script:
+
+```text
+sql/01_create_analytics_schema.sql
+```
+
+This creates the analytics schema and the required fact and dimension tables.
+
+Configure your PostgreSQL connection details for the Python ETL scripts and GenAI assistant.
+
+### 4. Set Up the Python Environment
+
+Navigate to the GenAI assistant directory:
+
+```bash
+cd genai_assistant
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Configure Environment Variables
+
+Create a `.env` file inside the `genai_assistant` directory.
+
+Use `.env.example` as the configuration template.
+
+Set your PostgreSQL credentials and Google Gemini API key:
+
+```env
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=olist_analytics
+DB_USER=your_postgres_username
+DB_PASSWORD=your_postgres_password
+
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Replace the placeholder values with your own credentials.
+
+**Never upload your actual `.env` file, database password, or API key to GitHub.**
+
+### 6. Run the Data Pipeline
+
+After downloading the dataset and configuring PostgreSQL:
+
+1. Run the Python staging scripts from the project source directory.
+2. Perform data cleaning and validation.
+3. Load the processed staging data into PostgreSQL.
+4. Build the analytics tables.
+5. Verify the loaded data using SQL queries.
+
+The pipeline transforms raw e-commerce data into a structured analytics model for business reporting.
+
+### 7. Run the GenAI Business Insights Assistant
+
+From the `genai_assistant` directory, start the Streamlit application:
+
+```bash
+streamlit run streamlit_app.py
+```
+
+The application opens in your browser.
+
+The assistant retrieves business data through predefined PostgreSQL query functions and uses Google Gemini to generate natural-language insights.
+
+### 8. Run the FastAPI Backend
+
+From the `genai_assistant` directory, run:
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+The API will be available locally at:
+
+```text
+http://127.0.0.1:8000
+```
+
+FastAPI interactive documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 9. Explore the Power BI Dashboard
+
+Open the Power BI dashboard file:
+
+```text
+dashboard/Olist_Ecommerce_Analytics.pbix
+```
+
+Use Power BI Desktop to explore the dashboard pages, KPIs, visualizations, and business insights.
+
+## Testing
+
+The project includes automated tests for staging data validation.
+
+Run the tests from the project root:
+
+```bash
+pytest
+```
+
+These tests help verify data quality and expected validation behavior during the staging process.
+
+## Data Quality Documentation
+
+Data profiling, cleaning, validation, and investigation results are documented in:
+
+[Data Quality Report](docs/data_quality_report.md)
+
+The report describes the checks performed to improve data reliability before business analysis.
+
+## Important Notes
+
+- Raw CSV datasets are not included in the repository and must be downloaded separately.
+- PostgreSQL must be installed and configured locally to run the data pipeline and assistant.
+- A valid Google Gemini API key is required for AI-generated responses.
+- The GenAI assistant supports selected predefined business question categories rather than unrestricted natural-language SQL.
+- The Power BI dashboard is included as a `.pbix` file for local exploration.
+- The project is a portfolio demonstration and is not currently deployed as a public cloud application.
 
 ## Notes
 
