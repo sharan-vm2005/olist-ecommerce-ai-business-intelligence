@@ -22,25 +22,25 @@ The goal is to demonstrate practical data engineering, analytics, data quality v
 
 
 
-Raw CSV Data
+Raw CSV Data  
 
-↓
+↓  
 
-Python ETL \& Data Validation
+Python ETL \& Data Validation  
 
-↓
+↓  
 
-Staging Tables in PostgreSQL
+Staging Tables in PostgreSQL  
 
-↓
+↓  
 
-Analytics Star Schema
+Analytics Star Schema  
 
-↓
+↓  
 
-SQL Business Analysis
+SQL Business Analysis  
 
-↓
+↓  
 
 Power BI Dashboard + GenAI Business Insights Assistant
 
@@ -76,17 +76,23 @@ Power BI Dashboard + GenAI Business Insights Assistant
 
 \### Executive Overview
 
+
+
 !\[Executive Overview](screenshots/executive\_overview.png)
 
 
 
 \### Product \& Customer Insights
 
+
+
 !\[Product \& Customer Insights](screenshots/product\_customer\_insights.png)
 
 
 
 \### Delivery \& Customer Experience
+
+
 
 !\[Delivery \& Customer Experience](screenshots/delivery\_customer\_experience.png)
 
@@ -145,6 +151,8 @@ The assistant uses Streamlit for the interface, FastAPI for backend endpoints, P
 
 
 It supports selected business questions such as:
+
+
 
 \- Which product categories generate the most revenue?
 
