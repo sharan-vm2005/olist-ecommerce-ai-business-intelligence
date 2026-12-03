@@ -1,0 +1,51 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE files
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Local database backups
+*.sql.gz
+*.dump
+*.backup
+
+# Large datasets
+datasets/
+data/raw/
+*.csv
+
+# Temporary files
+*.tmp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+# Python test and cache files
+.pytest_cache/
+**/__pycache__/
+
+# IDE and project files
+.idea/
+
+# Temporary project files
+project_structure.txt
+
+# Streamlit secrets
+.streamlit/secrets.toml
