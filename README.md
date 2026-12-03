@@ -70,6 +70,28 @@ Power BI Dashboard + GenAI Business Insights Assistant
 
 
 
+\## Power BI Dashboard Preview
+
+
+
+\### Executive Overview
+
+!\[Executive Overview](screenshots/executive\_overview.png)
+
+
+
+\### Product \& Customer Insights
+
+!\[Product \& Customer Insights](screenshots/product\_customer\_insights.png)
+
+
+
+\### Delivery \& Customer Experience
+
+!\[Delivery \& Customer Experience](screenshots/delivery\_customer\_experience.png)
+
+
+
 \## Key Features
 
 
